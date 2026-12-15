@@ -5,6 +5,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Skeleton } from "@/components/ui/skeleton";
 import { BookA, Atom, Globe, Calculator, ArrowRight, Scroll } from "lucide-react";
 import type { Subject } from "@workspace/api-client-react";
+import { getHomeSeo } from "@/lib/seo-data";
+import { usePageSeo } from "@/lib/use-page-seo";
 
 // Icon mapping helper
 const SubjectIcon = ({ name, className }: { name: string; className?: string }) => {
@@ -23,6 +25,7 @@ export default function Home() {
       queryKey: getListSubjectsQueryKey(),
     }
   });
+  usePageSeo(getHomeSeo());
 
   return (
     <Layout>
@@ -80,9 +83,9 @@ export default function Home() {
                       </div>
                     </div>
                     
-                    <h3 className="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">
+                    <h2 className="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">
                       {subject.name}
-                    </h3>
+                    </h2>
                     <p className="text-muted-foreground text-sm line-clamp-2 mb-6 flex-grow">
                       {subject.description}
                     </p>

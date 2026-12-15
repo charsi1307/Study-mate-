@@ -30,8 +30,8 @@ export function Layout({ children, breadcrumbs = [] }: LayoutProps) {
           {breadcrumbs.length > 0 && (
             <>
               <div className="h-4 w-px bg-border mx-2" />
-              <nav className="flex items-center space-x-1 text-sm text-muted-foreground overflow-x-auto whitespace-nowrap scrollbar-hide">
-                <Link href="/" className="hover:text-foreground transition-colors flex items-center">
+              <nav aria-label="Breadcrumb" className="flex items-center space-x-1 text-sm text-muted-foreground overflow-x-auto whitespace-nowrap scrollbar-hide">
+                <Link href="/" aria-label="StudyMate home" className="hover:text-foreground transition-colors flex items-center">
                   <Home className="h-3.5 w-3.5" />
                 </Link>
                 {breadcrumbs.map((crumb, i) => (

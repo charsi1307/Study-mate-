@@ -41,6 +41,7 @@ export const ListChaptersResponseItem = zod.object({
   number: zod.number(),
   title: zod.string(),
   description: zod.string(),
+  videoUrl: zod.string(),
   youtubeVideoId: zod.string(),
   duration: zod.string(),
 });
@@ -59,6 +60,7 @@ export const GetChapterResponse = zod.object({
   number: zod.number(),
   title: zod.string(),
   description: zod.string(),
+  videoUrl: zod.string(),
   youtubeVideoId: zod.string(),
   duration: zod.string(),
   subjectName: zod.string(),

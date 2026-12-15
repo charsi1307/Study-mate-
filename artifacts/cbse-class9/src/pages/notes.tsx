@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { BookOpen, Search, X, Calculator, Atom, Globe, BookA, Scroll, FileText, Lightbulb, Sigma, ChevronDown, ChevronUp } from "lucide-react";
 import type { Subject, ListNotesParams } from "@workspace/api-client-react";
+import { getNotesSeo } from "@/lib/seo-data";
+import { usePageSeo } from "@/lib/use-page-seo";
 
 function getSubjectIcon(name: string, className?: string) {
   const lower = name.toLowerCase();
@@ -36,7 +38,7 @@ function NotesCard({ note, subjectColor }: { note: { chapterId: string; subjectI
               >
                 {note.chapterNumber}
               </span>
-              <h3 className="text-lg font-semibold leading-tight">{note.chapterTitle}</h3>
+            <h2 className="text-lg font-semibold leading-tight">{note.chapterTitle}</h2>
             </div>
             {!expanded && (
               <p className="text-sm text-muted-foreground line-clamp-2">{note.summary}</p>
@@ -57,10 +59,10 @@ function NotesCard({ note, subjectColor }: { note: { chapterId: string; subjectI
         <CardContent className="pt-0 space-y-6">
           {hasDefinitions && (
             <div>
-              <h4 className="text-sm font-semibold mb-3 flex items-center gap-2 text-foreground/90">
+              <h3 className="text-sm font-semibold mb-3 flex items-center gap-2 text-foreground/90">
                 <BookOpen className="w-4 h-4" style={{ color: subjectColor }} />
                 Important Definitions
-              </h4>
+              </h3>
               <ul className="space-y-2.5">
                 {note.definitions.map((def, i) => (
                   <li key={i} className="flex gap-3 items-start text-sm text-muted-foreground">
@@ -77,10 +79,10 @@ function NotesCard({ note, subjectColor }: { note: { chapterId: string; subjectI
 
           {hasFormulas && (
             <div>
-              <h4 className="text-sm font-semibold mb-3 flex items-center gap-2 text-foreground/90">
+              <h3 className="text-sm font-semibold mb-3 flex items-center gap-2 text-foreground/90">
                 <Sigma className="w-4 h-4" style={{ color: subjectColor }} />
                 Formulas
-              </h4>
+              </h3>
               <div className="space-y-2">
                 {note.formulas.map((formula, i) => (
                   <div
@@ -95,10 +97,10 @@ function NotesCard({ note, subjectColor }: { note: { chapterId: string; subjectI
           )}
 
           <div>
-            <h4 className="text-sm font-semibold mb-3 flex items-center gap-2 text-foreground/90">
+            <h3 className="text-sm font-semibold mb-3 flex items-center gap-2 text-foreground/90">
               <Lightbulb className="w-4 h-4" style={{ color: subjectColor }} />
               Key Points
-            </h4>
+            </h3>
             <ul className="space-y-2.5">
               {note.keyPoints.map((point, i) => (
                 <li key={i} className="flex gap-3 items-start text-sm text-muted-foreground">
@@ -113,10 +115,10 @@ function NotesCard({ note, subjectColor }: { note: { chapterId: string; subjectI
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold mb-2 flex items-center gap-2 text-foreground/90">
+            <h3 className="text-sm font-semibold mb-2 flex items-center gap-2 text-foreground/90">
               <FileText className="w-4 h-4" style={{ color: subjectColor }} />
               Summary
-            </h4>
+            </h3>
             <p className="text-sm text-muted-foreground leading-relaxed">{note.summary}</p>
           </div>
         </CardContent>
@@ -126,6 +128,8 @@ function NotesCard({ note, subjectColor }: { note: { chapterId: string; subjectI
 }
 
 export default function NotesPage() {
+  usePageSeo(getNotesSeo());
+
   const [activeSubject, setActiveSubject] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -255,7 +259,7 @@ export default function NotesPage() {
         ) : filteredNotes.length === 0 ? (
           <div className="text-center py-16">
             <Search className="w-12 h-12 text-muted-foreground/40 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-foreground mb-2">No chapters found</h3>
+            <h2 className="text-xl font-semibold text-foreground mb-2">No chapters found</h2>
             <p className="text-muted-foreground">
               {searchQuery
                 ? `No results for "${searchQuery}". Try a different search term.`

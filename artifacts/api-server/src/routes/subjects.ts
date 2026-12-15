@@ -29,6 +29,7 @@ router.get(
     number: c.number,
     title: c.title,
     description: c.description,
+    videoUrl: c.videoUrl,
     youtubeVideoId: c.youtubeVideoId,
     duration: c.duration,
   }));

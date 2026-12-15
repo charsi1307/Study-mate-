@@ -23,8 +23,489 @@ publicDir = "artifacts/cbse-class9/dist/public"
 serve = "static"
 
 [[services.production.rewrites]]
+from = "/robots.txt"
+to = "/robots.txt"
+
+[[services.production.rewrites]]
+from = "/sitemap.xml"
+to = "/sitemap.xml"
+
+[[services.production.rewrites]]
+from = "/notes"
+to = "/notes/index.html"
+
+[[services.production.rewrites]]
+from = "/subjects/maths"
+to = "/subjects/maths/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/maths-1"
+to = "/chapters/maths-1/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/maths-2"
+to = "/chapters/maths-2/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/maths-3"
+to = "/chapters/maths-3/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/maths-4"
+to = "/chapters/maths-4/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/maths-5"
+to = "/chapters/maths-5/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/maths-6"
+to = "/chapters/maths-6/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/maths-7"
+to = "/chapters/maths-7/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/maths-8"
+to = "/chapters/maths-8/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/maths-9"
+to = "/chapters/maths-9/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/maths-10"
+to = "/chapters/maths-10/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/maths-11"
+to = "/chapters/maths-11/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/maths-12"
+to = "/chapters/maths-12/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/maths-13"
+to = "/chapters/maths-13/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/maths-14"
+to = "/chapters/maths-14/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/maths-15"
+to = "/chapters/maths-15/index.html"
+
+[[services.production.rewrites]]
+from = "/subjects/science"
+to = "/subjects/science/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/science-1"
+to = "/chapters/science-1/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/science-2"
+to = "/chapters/science-2/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/science-3"
+to = "/chapters/science-3/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/science-4"
+to = "/chapters/science-4/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/science-5"
+to = "/chapters/science-5/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/science-6"
+to = "/chapters/science-6/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/science-7"
+to = "/chapters/science-7/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/science-8"
+to = "/chapters/science-8/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/science-9"
+to = "/chapters/science-9/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/science-10"
+to = "/chapters/science-10/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/science-11"
+to = "/chapters/science-11/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/science-12"
+to = "/chapters/science-12/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/science-13"
+to = "/chapters/science-13/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/science-14"
+to = "/chapters/science-14/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/science-15"
+to = "/chapters/science-15/index.html"
+
+[[services.production.rewrites]]
+from = "/subjects/social-science"
+to = "/subjects/social-science/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/ss-1"
+to = "/chapters/ss-1/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/ss-2"
+to = "/chapters/ss-2/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/ss-3"
+to = "/chapters/ss-3/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/ss-4"
+to = "/chapters/ss-4/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/ss-5"
+to = "/chapters/ss-5/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/ss-6"
+to = "/chapters/ss-6/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/ss-7"
+to = "/chapters/ss-7/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/ss-8"
+to = "/chapters/ss-8/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/ss-9"
+to = "/chapters/ss-9/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/ss-10"
+to = "/chapters/ss-10/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/ss-11"
+to = "/chapters/ss-11/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/ss-12"
+to = "/chapters/ss-12/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/ss-13"
+to = "/chapters/ss-13/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/ss-14"
+to = "/chapters/ss-14/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/ss-15"
+to = "/chapters/ss-15/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/ss-16"
+to = "/chapters/ss-16/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/ss-17"
+to = "/chapters/ss-17/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/ss-18"
+to = "/chapters/ss-18/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/ss-19"
+to = "/chapters/ss-19/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/ss-20"
+to = "/chapters/ss-20/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/ss-21"
+to = "/chapters/ss-21/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/ss-22"
+to = "/chapters/ss-22/index.html"
+
+[[services.production.rewrites]]
+from = "/subjects/english"
+to = "/subjects/english/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-1"
+to = "/chapters/eng-1/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-2"
+to = "/chapters/eng-2/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-3"
+to = "/chapters/eng-3/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-4"
+to = "/chapters/eng-4/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-5"
+to = "/chapters/eng-5/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-6"
+to = "/chapters/eng-6/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-7"
+to = "/chapters/eng-7/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-8"
+to = "/chapters/eng-8/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-9"
+to = "/chapters/eng-9/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-10"
+to = "/chapters/eng-10/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-11"
+to = "/chapters/eng-11/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-12"
+to = "/chapters/eng-12/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-13"
+to = "/chapters/eng-13/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-14"
+to = "/chapters/eng-14/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-15"
+to = "/chapters/eng-15/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-16"
+to = "/chapters/eng-16/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-17"
+to = "/chapters/eng-17/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-18"
+to = "/chapters/eng-18/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-19"
+to = "/chapters/eng-19/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-20"
+to = "/chapters/eng-20/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-21"
+to = "/chapters/eng-21/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-22"
+to = "/chapters/eng-22/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-23"
+to = "/chapters/eng-23/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-24"
+to = "/chapters/eng-24/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-25"
+to = "/chapters/eng-25/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-26"
+to = "/chapters/eng-26/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-27"
+to = "/chapters/eng-27/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/eng-28"
+to = "/chapters/eng-28/index.html"
+
+[[services.production.rewrites]]
+from = "/subjects/hindi"
+to = "/subjects/hindi/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-k1"
+to = "/chapters/hindi-k1/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-k2"
+to = "/chapters/hindi-k2/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-k3"
+to = "/chapters/hindi-k3/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-k4"
+to = "/chapters/hindi-k4/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-k5"
+to = "/chapters/hindi-k5/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-k6"
+to = "/chapters/hindi-k6/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-k7"
+to = "/chapters/hindi-k7/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-k8"
+to = "/chapters/hindi-k8/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-k9"
+to = "/chapters/hindi-k9/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-k10"
+to = "/chapters/hindi-k10/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-k11"
+to = "/chapters/hindi-k11/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-k12"
+to = "/chapters/hindi-k12/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-k13"
+to = "/chapters/hindi-k13/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-k14"
+to = "/chapters/hindi-k14/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-k15"
+to = "/chapters/hindi-k15/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-k16"
+to = "/chapters/hindi-k16/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-k17"
+to = "/chapters/hindi-k17/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-s1"
+to = "/chapters/hindi-s1/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-s2"
+to = "/chapters/hindi-s2/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-s3"
+to = "/chapters/hindi-s3/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-s4"
+to = "/chapters/hindi-s4/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-s5"
+to = "/chapters/hindi-s5/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-s6"
+to = "/chapters/hindi-s6/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-s7"
+to = "/chapters/hindi-s7/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-s8"
+to = "/chapters/hindi-s8/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-s9"
+to = "/chapters/hindi-s9/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-s10"
+to = "/chapters/hindi-s10/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-s11"
+to = "/chapters/hindi-s11/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-s12"
+to = "/chapters/hindi-s12/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-s13"
+to = "/chapters/hindi-s13/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-s14"
+to = "/chapters/hindi-s14/index.html"
+
+[[services.production.rewrites]]
+from = "/chapters/hindi-s15"
+to = "/chapters/hindi-s15/index.html"
+
+[[services.production.rewrites]]
 from = "/*"
 to = "/index.html"
+
 
 [services.env]
 PORT = "20526"

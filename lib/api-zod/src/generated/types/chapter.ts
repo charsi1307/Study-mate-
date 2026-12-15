@@ -12,6 +12,7 @@ export interface Chapter {
   number: number;
   title: string;
   description: string;
+  videoUrl: string;
   youtubeVideoId: string;
   duration: string;
 }

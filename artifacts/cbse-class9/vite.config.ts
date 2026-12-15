@@ -40,7 +40,11 @@ export default defineConfig({
       workbox: {
         globPatterns: ["**/*.{js,css,html,png,svg,ico,woff2}"],
         navigateFallback: "index.html",
-        navigateFallbackDenylist: [/^\/api/, /^\/sw\.js$/],
+        navigateFallbackDenylist: [
+          /^\/api/,
+          /^\/sw\.js$/,
+          /^\/(?:sitemap\.xml|robots\.txt)$/,
+        ],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
@@ -72,6 +76,7 @@ export default defineConfig({
     dedupe: ["react", "react-dom"],
   },
   root: path.resolve(import.meta.dirname),
+  publicDir: path.resolve(import.meta.dirname, "public"),
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,

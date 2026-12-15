@@ -24,6 +24,7 @@ export interface Chapter {
   number: number;
   title: string;
   description: string;
+  videoUrl: string;
   youtubeVideoId: string;
   duration: string;
 }
@@ -34,6 +35,7 @@ export interface ChapterDetail {
   number: number;
   title: string;
   description: string;
+  videoUrl: string;
   youtubeVideoId: string;
   duration: string;
   subjectName: string;

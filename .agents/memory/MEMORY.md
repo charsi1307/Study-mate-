@@ -1,1 +1,3 @@
 - [Video link verification](video-link-verification.md) — validate chapter/channel matches from YouTube metadata and leave unverified IDs empty.
+- [Android fullscreen fallback](android-fullscreen-fallback.md) — if landscape locking is denied in portrait, leave native fullscreen before rotating the app-controlled fallback.
+- [Static SEO route delivery](static-seo-route-delivery.md) — map known SPA routes to generated HTML metadata pages and keep the catch-all rewrite last.

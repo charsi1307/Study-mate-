@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://study-mate-9-th--Tauhidxtics7175.replit.app/sitemap.xml

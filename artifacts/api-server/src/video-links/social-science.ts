@@ -1,0 +1,26 @@
+import type { ChapterVideoLink } from "./types";
+
+export const socialScienceVideoLinks: ChapterVideoLink[] = [
+  { chapterNumber: 1, chapterName: "The French Revolution", videoUrl: "https://www.youtube.com/watch?v=N4KswB4OA0c" },
+  { chapterNumber: 2, chapterName: "Socialism in Europe and the Russian Revolution", videoUrl: "https://www.youtube.com/watch?v=-VtOiHjmftc" },
+  { chapterNumber: 3, chapterName: "Nazism and the Rise of Hitler", videoUrl: "https://www.youtube.com/watch?v=rFS0j494QEY" },
+  { chapterNumber: 4, chapterName: "Forest Society and Colonialism", videoUrl: "https://youtu.be/fua0AGRybg8?si=lt6bWu5OtIG636dK" },
+  { chapterNumber: 5, chapterName: "Pastoralists in the Modern World", videoUrl: "https://youtu.be/gRX5JuA2HpY?si=EDbYFd8AogHAiUGG" },
+  { chapterNumber: 6, chapterName: "Peasants and Farmers", videoUrl: "https://youtu.be/lEmkM2_n0SQ?si=mX6_amLnXx9irHZq" },
+  { chapterNumber: 7, chapterName: "India – Size and Location", videoUrl: "https://www.youtube.com/watch?v=CdVf_H44tho" },
+  { chapterNumber: 8, chapterName: "Physical Features of India", videoUrl: "https://www.youtube.com/watch?v=HpfNT8KhkoQ" },
+  { chapterNumber: 9, chapterName: "Drainage", videoUrl: "https://www.youtube.com/watch?v=7-4UgkKHm-g" },
+  { chapterNumber: 10, chapterName: "Climate", videoUrl: "https://www.youtube.com/watch?v=JfT_ci-pi-k" },
+  { chapterNumber: 11, chapterName: "Natural Vegetation and Wildlife", videoUrl: "https://www.youtube.com/watch?v=L26wKCUwo5o" },
+  { chapterNumber: 12, chapterName: "Population", videoUrl: "https://youtu.be/sIxJyVjJlUE?si=ODO-UHZjsgRg8X5c" },
+  { chapterNumber: 13, chapterName: "Democracy in the Contemporary World", videoUrl: "https://www.youtube.com/watch?v=zEXL6vwgz6c" },
+  { chapterNumber: 14, chapterName: "What is Democracy? Why Democracy?", videoUrl: "https://www.youtube.com/watch?v=zEXL6vwgz6c" },
+  { chapterNumber: 15, chapterName: "Constitutional Design", videoUrl: "https://www.youtube.com/watch?v=Hp03gNFqHrw" },
+  { chapterNumber: 16, chapterName: "Electoral Politics", videoUrl: "https://www.youtube.com/watch?v=09c12iKuLfY" },
+  { chapterNumber: 17, chapterName: "Working of Institutions", videoUrl: "https://www.youtube.com/watch?v=oMqEsD-Utac" },
+  { chapterNumber: 18, chapterName: "Democratic Rights", videoUrl: "https://www.youtube.com/watch?v=gjIlCuiryfs" },
+  { chapterNumber: 19, chapterName: "The Story of Village Palampur", videoUrl: "https://youtu.be/Sr-IZFy2ERI?si=d8DwfqtHYEmfvTbd" },
+  { chapterNumber: 20, chapterName: "People as Resource", videoUrl: "https://www.youtube.com/watch?v=OpfMnc92gDI" },
+  { chapterNumber: 21, chapterName: "Poverty as a Challenge", videoUrl: "https://www.youtube.com/watch?v=DaE_Hpe-sEI" },
+  { chapterNumber: 22, chapterName: "Food Security in India", videoUrl: "https://www.youtube.com/watch?v=2oCsMusryJo" },
+];

@@ -5,17 +5,34 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Clock, PlayCircle } from "lucide-react";
 import type { Chapter } from "@workspace/api-client-react";
+import { getNotFoundSeo, getSubjectSeo } from "@/lib/seo-data";
+import { usePageSeo } from "@/lib/use-page-seo";
 
 export default function SubjectDetail() {
   const { subjectId } = useParams();
 
-  const { data: subjects } = useListSubjects({
+  const {
+    data: subjects,
+    isLoading: subjectsLoading,
+    error: subjectsError,
+  } = useListSubjects({
     query: {
       queryKey: getListSubjectsQueryKey(),
     }
   });
 
   const subject = subjects?.find(s => s.id === subjectId);
+  const subjectSeo =
+    subject
+      ? getSubjectSeo(subject)
+      : !subjectsLoading && (!!subjects || !!subjectsError)
+        ? getNotFoundSeo(`/subjects/${subjectId ?? ""}`)
+        : {
+            title: "CBSE Class 9 Subject Chapters | StudyMate",
+            description: "Browse CBSE Class 9 subject chapters, NCERT notes and study resources.",
+            path: `/subjects/${subjectId ?? ""}`,
+          };
+  usePageSeo(subjectSeo);
 
   const { data: chapters, isLoading, error } = useListChapters(subjectId || "", {
     query: {
@@ -75,9 +92,9 @@ export default function SubjectDetail() {
                     </div>
                     
                     <div className="flex-grow">
-                      <h3 className="text-lg font-semibold mb-1 group-hover:text-primary transition-colors">
+                      <h2 className="text-lg font-semibold mb-1 group-hover:text-primary transition-colors">
                         {chapter.title}
-                      </h3>
+                      </h2>
                       <p className="text-muted-foreground text-sm line-clamp-2 sm:line-clamp-1 mb-3 sm:mb-0">
                         {chapter.description}
                       </p>

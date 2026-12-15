@@ -1,3 +1,5 @@
+import { videoLinksBySubject } from "../video-links";
+
 export interface SubjectData {
   id: string;
   name: string;
@@ -13,9 +15,13 @@ export interface ChapterData {
   number: number;
   title: string;
   description: string;
+  videoUrl: string;
   youtubeVideoId: string;
   duration: string;
 }
+
+type RawChapterData = Omit<ChapterData, "videoUrl">;
+type RawSubjectData = Omit<SubjectData, "chapters"> & { chapters: RawChapterData[] };
 
 // Video IDs are populated only after the chapter, format, and source have been verified.
 const hindiKshitijIds = [
@@ -32,7 +38,7 @@ const hindiSparshIds = [
   "", "", "", ""
 ];
 
-export const subjects: SubjectData[] = [
+const rawSubjects: RawSubjectData[] = [
   {
     id: "maths",
     name: "Mathematics",
@@ -200,6 +206,48 @@ export const subjects: SubjectData[] = [
     ],
   },
 ];
+
+function getYouTubeVideoId(videoUrl: string): string {
+  if (!videoUrl) return "";
+
+  try {
+    const url = new URL(videoUrl);
+    const queryId = url.searchParams.get("v");
+    if (queryId) return queryId;
+
+    const pathParts = url.pathname.split("/").filter(Boolean);
+    if (url.hostname === "youtu.be" || pathParts[0] === "embed") {
+      return pathParts.at(-1) ?? "";
+    }
+  } catch {
+    return "";
+  }
+
+  return "";
+}
+
+export const subjects: SubjectData[] = rawSubjects.map((subject) => {
+  const links = videoLinksBySubject[subject.id] ?? [];
+
+  return {
+    ...subject,
+    chapters: subject.chapters.map((chapter) => {
+      const link = links.find((entry) => entry.chapterNumber === chapter.number);
+      if (!link) {
+        throw new Error(`Missing video-links entry for ${subject.id} chapter ${chapter.number}`);
+      }
+      if (link.chapterName !== chapter.title) {
+        throw new Error(`Chapter name mismatch for ${subject.id} chapter ${chapter.number}`);
+      }
+
+      return {
+        ...chapter,
+        videoUrl: link.videoUrl,
+        youtubeVideoId: getYouTubeVideoId(link.videoUrl),
+      };
+    }),
+  };
+});
 
 export function getSubjectById(id: string): SubjectData | undefined {
   return subjects.find((s) => s.id === id);

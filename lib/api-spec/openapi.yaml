@@ -249,7 +249,7 @@ components:
 
     Chapter:
       type: object
-      required: [id, subjectId, number, title, description, youtubeVideoId, duration]
+      required: [id, subjectId, number, title, description, videoUrl, youtubeVideoId, duration]
       properties:
         id:
           type: string
@@ -260,6 +260,8 @@ components:
         title:
           type: string
         description:
+          type: string
+        videoUrl:
           type: string
         youtubeVideoId:
           type: string
@@ -268,7 +270,7 @@ components:
 
     ChapterDetail:
       type: object
-      required: [id, subjectId, number, title, description, youtubeVideoId, duration, subjectName]
+      required: [id, subjectId, number, title, description, videoUrl, youtubeVideoId, duration, subjectName]
       properties:
         id:
           type: string
@@ -279,6 +281,8 @@ components:
         title:
           type: string
         description:
+          type: string
+        videoUrl:
           type: string
         youtubeVideoId:
           type: string
