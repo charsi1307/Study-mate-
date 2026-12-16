@@ -1,4 +1,4 @@
-export const SITE_URL = "https://study-mate-9-th--Tauhidxtics7175.replit.app";
+export const SITE_URL = "https://studymate.class9th.workers.dev";
 export const SITE_NAME = "StudyMate";
 export const SOCIAL_IMAGE_URL = `${SITE_URL}/logo-source.png`;
 
