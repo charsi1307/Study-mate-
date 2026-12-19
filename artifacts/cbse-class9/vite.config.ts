@@ -44,6 +44,7 @@ export default defineConfig({
           /^\/api/,
           /^\/sw\.js$/,
           /^\/(?:sitemap\.xml|robots\.txt)$/,
+          /^\/pdfs\//,
         ],
         runtimeCaching: [
           {
