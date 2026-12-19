@@ -3,10 +3,65 @@ import { Layout } from "@/components/layout";
 import { Link, useParams } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Clock, PlayCircle } from "lucide-react";
+import { useState } from "react";
+import { Clock, PlayCircle, FileText, ChevronDown } from "lucide-react";
 import type { Chapter } from "@workspace/api-client-react";
 import { getNotFoundSeo, getSubjectSeo } from "@/lib/seo-data";
 import { usePageSeo } from "@/lib/use-page-seo";
+
+// ---------------------------------------------------------------------------
+// Practice papers shown on a subject page.
+// To add a paper: upload the PDF to  public/pdfs/<subject>/  and add one line here.
+// ---------------------------------------------------------------------------
+const PRACTICE_PAPERS: Record<string, { label: string; papers: { title: string; file: string }[] }> = {
+  maths: {
+    label: "Maths Practice Papers",
+    papers: [
+      { title: "Practice Paper 1", file: "/pdfs/maths/maths-practice-paper-1.pdf" },
+      // { title: "Practice Paper 2", file: "/pdfs/maths/maths-practice-paper-2.pdf" },
+      // { title: "Practice Paper 3", file: "/pdfs/maths/maths-practice-paper-3.pdf" },
+    ],
+  },
+};
+
+function PracticePapers({ subjectId }: { subjectId?: string }) {
+  const [open, setOpen] = useState(false);
+  const group = subjectId ? PRACTICE_PAPERS[subjectId] : undefined;
+  if (!group || group.papers.length === 0) return null;
+
+  return (
+    <div className="mb-8">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="w-full flex items-center justify-center gap-2 rounded-xl border border-primary/70 bg-primary/5 px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/10"
+        style={{ boxShadow: "0 0 14px hsl(var(--primary) / 0.45), inset 0 0 8px hsl(var(--primary) / 0.12)" }}
+      >
+        <FileText className="w-4 h-4" />
+        {group.label}
+        <ChevronDown className={`w-4 h-4 transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+
+      {open && (
+        <div className="mt-3 grid gap-2">
+          {group.papers.map((paper) => (
+            <a
+              key={paper.file}
+              href={paper.file}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 rounded-xl border border-white/10 bg-card/50 px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:bg-card"
+            >
+              <FileText className="w-4 h-4 text-primary flex-shrink-0" />
+              {paper.title}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function SubjectDetail() {
   const { subjectId } = useParams();
@@ -44,7 +99,7 @@ export default function SubjectDetail() {
   return (
     <Layout breadcrumbs={[{ label: subject?.name || "Subject" }]}>
       <div className="container mx-auto px-4 py-8 max-w-4xl">
-        <div className="mb-10">
+        <div className="mb-6">
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-3">
             {subject ? subject.name : <Skeleton className="h-10 w-48" />}
           </h1>
@@ -56,6 +111,8 @@ export default function SubjectDetail() {
             <Skeleton className="h-6 w-96" />
           )}
         </div>
+
+        <PracticePapers subjectId={subjectId} />
 
         {isLoading ? (
           <div className="grid gap-4">
