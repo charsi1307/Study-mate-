@@ -22,6 +22,14 @@ const PRACTICE_PAPERS: Record<string, { label: string; papers: { title: string; 
       // { title: "Practice Paper 3", file: "/pdfs/maths/maths-practice-paper-3.pdf" },
     ],
   },
+  science: {
+    label: "Science Practice Papers",
+    papers: [
+      { title: "Practice Paper 1", file: "/pdfs/science/science-practice-paper-1.pdf" },
+      // { title: "Practice Paper 2", file: "/pdfs/science/science-practice-paper-2.pdf" },
+      // { title: "Practice Paper 3", file: "/pdfs/science/science-practice-paper-3.pdf" },
+    ],
+  },
 };
 
 function PracticePapers({ subjectId }: { subjectId?: string }) {
