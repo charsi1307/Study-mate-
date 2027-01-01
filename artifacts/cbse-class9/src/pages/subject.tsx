@@ -30,7 +30,49 @@ const PRACTICE_PAPERS: Record<string, { label: string; papers: { title: string; 
       // { title: "Practice Paper 3", file: "/pdfs/science/science-practice-paper-3.pdf" },
     ],
   },
+  english: {
+    label: "English Practice Papers",
+    papers: [
+      { title: "Practice Paper 1", file: "/pdfs/english/english-practice-paper-1.pdf" },
+      // { title: "Practice Paper 2", file: "/pdfs/english/english-practice-paper-2.pdf" },
+      // { title: "Practice Paper 3", file: "/pdfs/english/english-practice-paper-3.pdf" },
+    ],
+  },
+  "social-science": {
+    label: "Social Science Practice Papers",
+    papers: [
+      { title: "Practice Paper 1", file: "/pdfs/social-science/social-science-practice-paper-1.pdf" },
+      // { title: "Practice Paper 2", file: "/pdfs/social-science/social-science-practice-paper-2.pdf" },
+      // { title: "Practice Paper 3", file: "/pdfs/social-science/social-science-practice-paper-3.pdf" },
+    ],
+  },
+  hindi: {
+    label: "Hindi Practice Papers",
+    papers: [
+      { title: "Practice Paper 1", file: "/pdfs/hindi/hindi-practice-paper-1.pdf" },
+      // { title: "Practice Paper 2", file: "/pdfs/hindi/hindi-practice-paper-2.pdf" },
+      // { title: "Practice Paper 3", file: "/pdfs/hindi/hindi-practice-paper-3.pdf" },
+    ],
+  },
 };
+
+// Opens a PDF without going through the page router / service worker.
+async function openPaper(file: string) {
+  try {
+    const res = await fetch(file, { cache: "no-store" });
+    const type = res.headers.get("content-type") || "";
+    if (!res.ok || !type.includes("pdf")) {
+      alert("This PDF is not available yet. Please try again later.");
+      return;
+    }
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const win = window.open(url, "_blank");
+    if (!win) window.location.href = url;
+  } catch {
+    alert("Could not open the PDF. Please check your internet and try again.");
+  }
+}
 
 function PracticePapers({ subjectId }: { subjectId?: string }) {
   const [open, setOpen] = useState(false);
@@ -59,6 +101,10 @@ function PracticePapers({ subjectId }: { subjectId?: string }) {
               href={paper.file}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(e) => {
+                e.preventDefault();
+                void openPaper(paper.file);
+              }}
               className="flex items-center gap-3 rounded-xl border border-white/10 bg-card/50 px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary/50 hover:bg-card"
             >
               <FileText className="w-4 h-4 text-primary flex-shrink-0" />
